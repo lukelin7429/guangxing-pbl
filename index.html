@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>把孩子想做的東西做出來 — 廣興國小 PBL 教師資源網</title>
+<meta name="description" content="廣興國小專題式學習（PBL）教師資源網：結合分組合作學習，引導孩子發現問題、解決問題，並把每一個學習弱勢的孩子一起帶上來。彙整全球頂尖 PBL 框架、實作指引與可下載教學工具。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#16282a;
+    --ink-soft:#3e5557;
+    --muted:#6a7e80;
+    --green:#0f7a61;
+    --green-bright:#22b48f;
+    --green-deep:#0a5847;
+    --amber:#e89220;
+    --amber-soft:#f6b24a;
+    --coral:#e8654a;
+    --paper:#ffffff;
+    --mist:#f1f7f4;
+    --mist-2:#e7f1ec;
+    --line:#dfeae5;
+    --shadow:0 18px 50px -22px rgba(16,60,48,.45);
+    --shadow-sm:0 8px 24px -14px rgba(16,60,48,.4);
+    --radius:22px;
+    --en:'Fraunces',serif;
+    --sans:'Plus Jakarta Sans','PingFang TC','Apple LiGothic Medium','Microsoft JhengHei',sans-serif;
+    --zh:'PingFang TC','Apple LiGothic Medium','Microsoft JhengHei',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:78px;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.85;
+    font-size:19px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{line-height:1.25;font-weight:800;letter-spacing:.01em;}
+  p{color:var(--ink-soft);}
+  a{color:var(--green);text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 26px;}
+  .en{font-family:var(--en);font-style:italic;font-weight:500;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, box-shadow .3s;
+  }
+  nav.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(16,60,48,.5);}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--ink);font-size:17px;}
+  .brand .mark{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,var(--green-bright),var(--green-deep));
+    display:grid;place-items:center;color:#fff;font-family:var(--en);font-style:italic;font-weight:900;font-size:18px;
+    box-shadow:0 6px 16px -6px rgba(15,122,97,.7);
+  }
+  .nav-links{display:flex;gap:4px;align-items:center;}
+  .nav-links a{
+    color:var(--ink-soft);font-size:15px;font-weight:600;padding:8px 13px;border-radius:99px;transition:.2s;
+  }
+  .nav-links a:hover{background:var(--mist);color:var(--green-deep);}
+  .nav-links a.cta{background:var(--ink);color:#fff;}
+  .nav-links a.cta:hover{background:var(--green-deep);}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;}
+  .burger span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;margin:5px 0;transition:.3s;}
+  @media(max-width:860px){
+    .nav-links{
+      position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;
+      background:#fff;border-bottom:1px solid var(--line);padding:12px 18px 18px;gap:2px;
+      transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s;
+    }
+    .nav-links.open{transform:none;opacity:1;pointer-events:auto;}
+    .nav-links a{padding:12px 14px;}
+    .burger{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding:148px 0 90px;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 85% -10%, #103f33 0%, transparent 55%),
+      radial-gradient(110% 100% at 10% 110%, #0a5847 0%, transparent 60%),
+      linear-gradient(160deg,#0b3329 0%,#114f3f 55%,#0d6650 100%);
+    color:#eafaf3;
+  }
+  .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none;}
+  .orb.o1{width:340px;height:340px;top:-90px;right:-60px;background:radial-gradient(circle at 30% 30%,#3ddca9,transparent 70%);animation:float1 14s ease-in-out infinite;}
+  .orb.o2{width:260px;height:260px;bottom:-80px;left:6%;background:radial-gradient(circle at 30% 30%,#f6b24a,transparent 70%);opacity:.4;animation:float2 18s ease-in-out infinite;}
+  .orb.o3{width:160px;height:160px;top:30%;left:42%;background:radial-gradient(circle at 30% 30%,#7af0c8,transparent 70%);opacity:.3;animation:float1 11s ease-in-out infinite reverse;}
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,30px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(28px,-24px)}}
+  .hero-grid{position:absolute;inset:0;opacity:.10;
+    background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);}
+  .hero-in{position:relative;z-index:2;max-width:780px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;letter-spacing:.06em;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:7px 16px;border-radius:99px;color:#cdf3e3;margin-bottom:26px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--amber-soft);box-shadow:0 0 0 4px rgba(246,178,74,.25);}
+  .hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;color:#fff;letter-spacing:0;margin-bottom:22px;line-height:1.12;}
+  .hero h1 .hl{position:relative;white-space:nowrap;color:#ffe6b8;}
+  .hero h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.08em;height:.34em;background:linear-gradient(90deg,var(--amber),var(--coral));z-index:-1;border-radius:6px;opacity:.55;transform:rotate(-1deg);}
+  .hero .lede{font-size:clamp(18px,2.4vw,22px);color:#d3efe4;max-width:660px;margin-bottom:36px;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;
+    padding:15px 28px;border-radius:99px;transition:.22s;cursor:pointer;border:0;
+  }
+  .btn-primary{background:#fff;color:var(--green-deep);box-shadow:0 14px 34px -16px rgba(0,0,0,.6);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 40px -16px rgba(0,0,0,.6);}
+  .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.32);}
+  .btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-3px);}
+  .hero-meta{margin-top:42px;display:flex;gap:30px;flex-wrap:wrap;font-size:14.5px;color:#a9d8c8;}
+  .hero-meta b{color:#fff;font-weight:700;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;position:relative;}
+  .sec-tag{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--en);font-style:italic;font-weight:600;
+    color:var(--green);font-size:16px;letter-spacing:.03em;margin-bottom:14px;
+  }
+  .sec-tag::before{content:"";width:26px;height:2px;background:var(--green-bright);border-radius:2px;}
+  .sec-title{font-size:clamp(28px,4vw,42px);color:var(--ink);margin-bottom:16px;letter-spacing:0;}
+  .sec-sub{font-size:19px;color:var(--muted);max-width:680px;margin-bottom:48px;}
+  .mist{background:var(--mist);}
+  .mist-2{background:linear-gradient(180deg,#fff, var(--mist) 40%, #fff);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  /* ---------- WHY cards ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow-sm);transition:.3s;}
+  .why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--green-bright);}
+  .why-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:18px;background:var(--mist-2);}
+  .why-card h3{font-size:21px;margin-bottom:10px;}
+  .why-card p{font-size:16.5px;line-height:1.75;}
+
+  /* ---------- 7 elements ---------- */
+  .el-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .el{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px 22px;transition:.3s;overflow:hidden;}
+  .el::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--green-bright),var(--green-deep));opacity:0;transition:.3s;}
+  .el:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+  .el:hover::before{opacity:1;}
+  .el .no{font-family:var(--en);font-style:italic;font-weight:900;font-size:30px;color:var(--green-bright);line-height:1;}
+  .el h4{font-size:18px;margin:12px 0 8px;}
+  .el p{font-size:15px;line-height:1.7;color:var(--muted);}
+  .el.span2{grid-column:span 2;background:linear-gradient(135deg,#0f7a61,#0a5847);color:#fff;border:0;display:flex;flex-direction:column;justify-content:center;}
+  .el.span2 .no{color:var(--amber-soft);}
+  .el.span2 h4{color:#fff;font-size:20px;}
+  .el.span2 p{color:#cdeee2;}
+
+  /* ---------- FLOW timeline ---------- */
+  .flow{position:relative;}
+  .flow-line{position:absolute;left:38px;top:20px;bottom:20px;width:3px;background:linear-gradient(var(--green-bright),var(--amber-soft));border-radius:3px;}
+  .step{position:relative;padding:0 0 38px 92px;}
+  .step:last-child{padding-bottom:0;}
+  .step .bub{
+    position:absolute;left:14px;top:0;width:50px;height:50px;border-radius:50%;
+    background:#fff;border:3px solid var(--green-bright);display:grid;place-items:center;
+    font-family:var(--en);font-style:italic;font-weight:900;font-size:22px;color:var(--green-deep);z-index:2;
+    box-shadow:0 8px 20px -10px rgba(15,122,97,.6);
+  }
+  .step .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow-sm);transition:.3s;}
+  .step:hover .card{transform:translateX(6px);box-shadow:var(--shadow);}
+  .step h4{font-size:21px;margin-bottom:6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .step h4 .ph{font-family:var(--en);font-style:italic;font-weight:600;font-size:14px;color:var(--amber);}
+  .step p{font-size:16.5px;margin-bottom:12px;}
+  .step .doing{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:13.5px;font-weight:600;background:var(--mist-2);color:var(--green-deep);padding:5px 13px;border-radius:99px;}
+
+  /* ---------- TEACHER roles ---------- */
+  .role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .role{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px;transition:.3s;}
+  .role:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:var(--green-bright);}
+  .role .ic{width:46px;height:46px;flex:none;border-radius:12px;background:var(--mist-2);display:grid;place-items:center;font-size:23px;}
+  .role h4{font-size:18px;margin-bottom:4px;}
+  .role p{font-size:15.5px;line-height:1.7;color:var(--muted);}
+
+  /* ---------- COOP (highlight) ---------- */
+  #coop{background:linear-gradient(180deg,#0b3329,#0d5743);color:#eafaf3;}
+  #coop .sec-tag{color:var(--amber-soft);}
+  #coop .sec-tag::before{background:var(--amber-soft);}
+  #coop .sec-title{color:#fff;}
+  #coop .sec-sub{color:#bfe6d8;}
+  .coop-banner{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:var(--radius);padding:30px 32px;margin-bottom:46px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;
+  }
+  .coop-banner .big{font-family:var(--en);font-style:italic;font-weight:900;font-size:46px;color:var(--amber-soft);line-height:1;flex:none;}
+  .coop-banner p{color:#dff3ec;font-size:18px;margin:0;}
+  .coop-banner p b{color:#fff;}
+  .pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:48px;}
+  .pillar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 16px;text-align:center;transition:.3s;}
+  .pillar:hover{background:rgba(255,255,255,.13);transform:translateY(-5px);}
+  .pillar .pn{font-size:25px;margin-bottom:10px;}
+  .pillar h5{font-size:15.5px;color:#fff;margin-bottom:6px;font-weight:700;}
+  .pillar p{font-size:13px;color:#a9d8c8;line-height:1.6;}
+  .coop-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .coop-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:28px 28px;}
+  .coop-box h4{color:#fff;font-size:21px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .coop-box h4 .e{font-size:24px;}
+  .coop-box .lead{color:#bfe6d8;font-size:15.5px;margin-bottom:18px;}
+  .strat{display:flex;gap:13px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);}
+  .strat:first-of-type{border-top:0;}
+  .strat .k{flex:none;width:30px;height:30px;border-radius:8px;background:var(--amber);color:#16282a;display:grid;place-items:center;font-weight:800;font-size:15px;}
+  .strat b{color:#fff;font-weight:700;display:block;font-size:16px;}
+  .strat span{color:#bfe6d8;font-size:14.5px;line-height:1.65;}
+  /* team diagram */
+  .team-vis{display:flex;gap:10px;justify-content:center;margin:6px 0 16px;flex-wrap:wrap;}
+  .seat{width:74px;text-align:center;}
+  .seat .av{width:50px;height:50px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;font-size:22px;border:2px solid rgba(255,255,255,.4);}
+  .seat.high .av{background:rgba(246,178,74,.25);}
+  .seat.mid .av{background:rgba(125,240,200,.18);}
+  .seat.low .av{background:rgba(232,101,74,.22);}
+  .seat small{font-size:12.5px;color:#bfe6d8;display:block;line-height:1.4;}
+  .seat b{color:#fff;font-size:13px;}
+
+  /* ---------- ASSESS ---------- */
+  .assess-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:34px;}
+  .ass-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm);}
+  .ass-card h4{font-size:21px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .ass-card .badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:99px;}
+  .ass-card ul{list-style:none;margin-top:14px;}
+  .ass-card li{position:relative;padding:8px 0 8px 28px;font-size:16px;color:var(--ink-soft);border-top:1px dashed var(--line);}
+  .ass-card li:first-child{border-top:0;}
+  .ass-card li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--green);font-weight:800;}
+  .rubric-note{background:var(--mist);border-left:4px solid var(--amber);border-radius:0 14px 14px 0;padding:20px 24px;font-size:16px;color:var(--ink-soft);}
+  .rubric-note b{color:var(--ink);}
+
+  /* ---------- EXAMPLES ---------- */
+  .ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .ex{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:.3s;display:flex;flex-direction:column;}
+  .ex:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .ex .top{padding:22px 24px 18px;color:#fff;position:relative;overflow:hidden;}
+  .ex.g1 .top{background:linear-gradient(135deg,#0f7a61,#0a5847);}
+  .ex.g2 .top{background:linear-gradient(135deg,#e89220,#d9622f);}
+  .ex.g3 .top{background:linear-gradient(135deg,#2b9bd6,#1c5fa8);}
+  .ex .grade{font-size:13px;font-weight:700;opacity:.92;letter-spacing:.04em;}
+  .ex .dq{font-size:19px;font-weight:800;margin-top:8px;line-height:1.4;}
+  .ex .body{padding:20px 24px 24px;flex:1;display:flex;flex-direction:column;gap:14px;}
+  .ex .row b{display:block;font-size:12.5px;color:var(--green);font-weight:800;letter-spacing:.04em;margin-bottom:3px;font-family:var(--en);font-style:italic;}
+  .ex .row p{font-size:15.5px;color:var(--ink-soft);line-height:1.65;}
+  .ex .prod{margin-top:auto;background:var(--mist-2);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--green-deep);font-weight:600;}
+
+  /* ---------- TOOLKIT ---------- */
+  .tk{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;}
+  .tk-list{display:grid;gap:14px;}
+  .tk-item{display:flex;gap:15px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.3s;}
+  .tk-item:hover{border-color:var(--green-bright);transform:translateX(5px);box-shadow:var(--shadow-sm);}
+  .tk-item .e{font-size:25px;flex:none;}
+  .tk-item b{font-size:17px;color:var(--ink);}
+  .tk-item p{font-size:15px;color:var(--muted);margin-top:2px;}
+  .tk-cta{background:linear-gradient(150deg,#0f7a61,#0a5847);border-radius:var(--radius);padding:40px 36px;color:#fff;text-align:center;box-shadow:var(--shadow);}
+  .tk-cta .e{font-size:46px;}
+  .tk-cta h3{color:#fff;font-size:25px;margin:10px 0 8px;}
+  .tk-cta p{color:#cdeee2;font-size:16px;margin-bottom:24px;}
+  .tk-cta .btn-primary{background:#fff;color:var(--green-deep);}
+
+  /* ---------- REFS ---------- */
+  .ref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .ref{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:.3s;}
+  .ref:hover{border-color:var(--green-bright);box-shadow:var(--shadow-sm);}
+  .ref .src{flex:none;width:42px;height:42px;border-radius:10px;background:var(--mist-2);display:grid;place-items:center;font-size:20px;}
+  .ref b{font-size:16px;color:var(--ink);display:block;}
+  .ref span{font-size:14px;color:var(--muted);}
+  .ref a.go{font-size:13px;font-weight:700;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#bcd4cd;padding:54px 0 40px;font-size:15px;}
+  footer .f-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:24px;}
+  footer .brand{color:#fff;}
+  footer .brand .mark{box-shadow:none;}
+  footer p{color:#9fbcb4;max-width:440px;font-size:14.5px;line-height:1.8;}
+  footer .credit{font-size:13.5px;color:#82a39a;line-height:1.9;}
+  footer .credit b{color:#cfe3dc;}
+  footer a{color:#7fe0c0;}
+
+  @media(max-width:980px){
+    .why-grid,.el-grid,.role-grid,.assess-grid,.ex-grid,.ref-grid{grid-template-columns:1fr 1fr;}
+    .pillars{grid-template-columns:repeat(3,1fr);}
+    .coop-two,.tk{grid-template-columns:1fr;}
+    .el.span2{grid-column:span 2;}
+  }
+  @media(max-width:600px){
+    body{font-size:18px;}
+    .why-grid,.el-grid,.role-grid,.assess-grid,.ex-grid,.ref-grid,.pillars{grid-template-columns:1fr;}
+    .el.span2{grid-column:span 1;}
+    section{padding:64px 0;}
+    .hero{padding:128px 0 70px;}
+    .step{padding-left:74px;}
+    .flow-line{left:31px;}
+    .step .bub{width:42px;height:42px;left:10px;font-size:18px;}
+    .coop-banner .big{font-size:38px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1!important;transform:none!important;}
+    .orb{animation:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><span class="mark">廣</span>廣興 PBL 教師資源</a>
+    <button class="burger" id="burger" aria-label="選單"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navlinks">
+      <a href="#what">什麼是 PBL</a>
+      <a href="#flow">五階段流程</a>
+      <a href="#teacher">老師的角色</a>
+      <a href="#coop">分組合作</a>
+      <a href="#examples">教學範例</a>
+      <a href="toolkit.html" class="cta">工具箱下載 →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow"><span class="dot"></span>廣興國小 · 115 學年度教師專業成長</span>
+    <h1>陪孩子<span class="hl">把想做的東西做出來</span></h1>
+    <p class="lede">這是一份給廣興國小老師的專題式學習（PBL）實作資源。我們彙整了全球公認最頂尖的 PBL 框架與分組合作學習做法，幫助每位老師引導孩子<strong style="color:#fff">發現問題、解決問題</strong>，並把<strong style="color:#fff">學習較弱的孩子也一起帶上來</strong>。</p>
+    <div class="hero-btns">
+      <a href="#flow" class="btn btn-primary">▶ 五階段帶孩子跑專題</a>
+      <a href="toolkit.html" class="btn btn-ghost">下載教學工具表單</a>
+    </div>
+    <div class="hero-meta">
+      <span><b>黃金標準 PBL</b> · 七大設計要素</span>
+      <span><b>合作學習</b> · 把每個孩子帶上來</span>
+      <span><b>可下載</b> · 規劃單／角色卡／評量表</span>
+    </div>
+  </div>
+</header>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <span class="sec-tag reveal">Why PBL</span>
+    <h2 class="sec-title reveal">為什麼值得帶孩子做專題？</h2>
+    <p class="sec-sub reveal">專題式學習（Project Based Learning）讓孩子在真實的任務中學習——不是把知識背起來，而是用知識去解決一個他們真正在乎的問題。研究顯示，這樣的學習對學習弱勢的孩子幫助尤其明顯。</p>
+    <div class="why-grid">
+      <div class="why-card reveal d1"><div class="why-ic">🧭</div><h3>從「會考試」到「會解決問題」</h3><p>孩子學會主動提問、蒐集資料、做決定，把課本知識用在真實情境中——這是課室講述難以給予的能力。</p></div>
+      <div class="why-card reveal d2"><div class="why-ic">🤝</div><h3>每個孩子都有貢獻的位置</h3><p>專題需要不同的角色與才能。會畫畫、會動手、會表達的孩子，都能在團隊中發光，不再只用考卷定義自己。</p></div>
+      <div class="why-card reveal d3"><div class="why-ic">🌱</div><h3>學得深、也記得久</h3><p>當學習連結到真實成果與公開發表，孩子投入度更高、理解更深，知識也保留得更久。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT: 7 elements -->
+<section id="what" class="mist">
+  <div class="wrap">
+    <span class="sec-tag reveal">Gold Standard PBL</span>
+    <h2 class="sec-title reveal">一個好專題，要有的七個要素</h2>
+    <p class="sec-sub reveal">這是美國 PBLWorks（Buck Institute for Education）提出、全球最廣為採用的「黃金標準 PBL」設計框架。設計專題時，把這七項當成檢查清單。</p>
+    <div class="el-grid">
+      <div class="el span2 reveal"><div class="no">01</div><h4>一個值得挑戰的問題</h4><p>整個專題環繞一個有意義、有難度、孩子想解開的「驅動問題」（Driving Question），而不是一個馬上能查到答案的小問題。</p></div>
+      <div class="el reveal d1"><div class="no">02</div><h4>持續的探究</h4><p>孩子不斷提問、找資料、嘗試、修正，是一段真正的探究歷程。</p></div>
+      <div class="el reveal d2"><div class="no">03</div><h4>真實性</h4><p>連結真實世界、真實工具或孩子的真實生活，做出來的東西「有人會用」。</p></div>
+      <div class="el reveal d1"><div class="no">04</div><h4>學生的聲音與選擇</h4><p>孩子能在主題、做法或成果形式上做選擇，產生「這是我的專題」的主人感。</p></div>
+      <div class="el reveal d2"><div class="no">05</div><h4>反思</h4><p>過程中持續回顧：學到什麼、卡在哪、下一步怎麼做。</p></div>
+      <div class="el reveal d3"><div class="no">06</div><h4>批判與修正</h4><p>透過老師與同儕的回饋，一次次把作品改得更好——錯誤是學習的一部分。</p></div>
+      <div class="el span2 reveal d2"><div class="no">07</div><h4>公開發表的成果</h4><p>把成果展示給班級以外的真實觀眾（家長、社區、其他班級）。「會被別人看見」讓孩子更願意把東西做好。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="wrap">
+    <span class="sec-tag reveal">Step by Step</span>
+    <h2 class="sec-title reveal">五階段，帶孩子跑完一個專題</h2>
+    <p class="sec-sub reveal">把上面的七要素，化成老師在班上可以一步步操作的五個階段。每一階段都附上「老師在這一步做什麼」。</p>
+    <div class="flow">
+      <div class="flow-line"></div>
+      <div class="step reveal"><div class="bub">1</div><div class="card">
+        <h4>啟動與發現問題 <span class="ph">Entry Event &amp; Driving Question</span></h4>
+        <p>用一個有感的「啟動事件」點燃好奇——一段影片、一封信、一個校園裡真實的麻煩，帶孩子一起把它變成一個值得探究的驅動問題。</p>
+        <div class="doing"><span class="chip">設計啟動事件</span><span class="chip">和孩子共擬驅動問題</span><span class="chip">蒐集孩子的「我想知道…」</span></div>
+      </div></div>
+      <div class="step reveal d1"><div class="bub">2</div><div class="card">
+        <h4>探究與蒐集 <span class="ph">Sustained Inquiry</span></h4>
+        <p>孩子分組蒐集資料、訪談、觀察、做小實驗。老師在這裡是「教練」，適時補充需要的知識與技能（mini-lesson）。</p>
+        <div class="doing"><span class="chip">異質分組</span><span class="chip">需要時補課（mini-lesson）</span><span class="chip">提供探究鷹架</span></div>
+      </div></div>
+      <div class="step reveal d2"><div class="bub">3</div><div class="card">
+        <h4>動手製作 <span class="ph">Build the Product</span></h4>
+        <p>把想法做成具體成果：模型、海報、影片、小書、提案、展演……。讓不同特質的孩子都能找到貢獻的方式。</p>
+        <div class="doing"><span class="chip">分配小組角色</span><span class="chip">進度檢核點</span><span class="chip">多元成果形式</span></div>
+      </div></div>
+      <div class="step reveal d3"><div class="bub">4</div><div class="card">
+        <h4>回饋與修正 <span class="ph">Critique &amp; Revision</span></h4>
+        <p>用評量規準（rubric）與同儕互評，給彼此具體、善意的回饋，再修一次、改得更好。讓孩子體會「好作品是改出來的」。</p>
+        <div class="doing"><span class="chip">同儕互評</span><span class="chip">提供修改範例</span><span class="chip">至少修正一次</span></div>
+      </div></div>
+      <div class="step reveal d4"><div class="bub">5</div><div class="card">
+        <h4>公開發表 <span class="ph">Public Product</span></h4>
+        <p>對真實觀眾發表成果——成果展、闖關、班級互訪、社區分享。最後帶孩子一起回顧整段歷程，慶祝成長。</p>
+        <div class="doing"><span class="chip">邀請真實觀眾</span><span class="chip">成果展演</span><span class="chip">總結反思</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="mist">
+  <div class="wrap">
+    <span class="sec-tag reveal">The Teacher's Role</span>
+    <h2 class="sec-title reveal">在 PBL 裡，老師做的七件事</h2>
+    <p class="sec-sub reveal">PBLWorks 的「專題式教學實踐（Project Based Teaching Practices）」——老師不是退到後面，而是換一種更主動的方式陪伴：設計者、引導者、教練。</p>
+    <div class="role-grid">
+      <div class="role reveal d1"><div class="ic">🎯</div><div><h4>設計與規劃</h4><p>設計一個有意義、可行的專題藍圖，預留孩子發揮的空間。</p></div></div>
+      <div class="role reveal d2"><div class="ic">📚</div><div><h4>對準課綱</h4><p>讓專題確實對應到該教的核心知識與能力，不是為做而做。</p></div></div>
+      <div class="role reveal d1"><div class="ic">🏡</div><div><h4>建立班級文化</h4><p>營造「大家一起把事做好、彼此尊重」的合作氛圍，對所有孩子抱持高期待。</p></div></div>
+      <div class="role reveal d2"><div class="ic">🧰</div><div><h4>管理活動與進度</h4><p>用進度表、檢核點、分組工具，讓專題井然有序地往前走。</p></div></div>
+      <div class="role reveal d1"><div class="ic">🪜</div><div><h4>搭建學習鷹架</h4><p>預先想好孩子會卡在哪，準備好範例、步驟單、句型支架等支持。</p></div></div>
+      <div class="role reveal d2"><div class="ic">📋</div><div><h4>評量學習</h4><p>同時看重歷程與成果，用 rubric、自評、互評讓評量透明。</p></div></div>
+      <div class="role reveal d1"><div class="ic">🧑‍🏫</div><div><h4>引導與教練</h4><p>用提問代替直接給答案，在孩子卡關時推一把、不越俎代庖。</p></div></div>
+      <div class="role reveal d2" style="background:linear-gradient(135deg,#0f7a61,#0a5847);border:0;"><div class="ic" style="background:rgba(255,255,255,.15)">💛</div><div><h4 style="color:#fff">最重要：看見每一個孩子</h4><p style="color:#cdeee2">刻意關照學習較弱的孩子，確保他在團隊裡有位置、有貢獻、有被聽見。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COOP highlight -->
+<section id="coop">
+  <div class="wrap">
+    <span class="sec-tag reveal">核心重點 · Cooperative Learning</span>
+    <h2 class="sec-title reveal">分組合作學習：把每一個孩子帶上來</h2>
+    <p class="sec-sub reveal">這是校長最在意的一塊，也是 PBL 成敗的關鍵。把孩子「分成小組」不等於「合作學習」——真正讓弱勢孩子受益，要靠下面這些刻意的設計。</p>
+
+    <div class="coop-banner reveal">
+      <span class="big">＂</span>
+      <p>研究指出：在<b>結構化的合作學習</b>中，每個孩子都「必須開口、不能旁觀」，能<b>顯著縮小成就落差</b>，讓低成就的孩子也獲得他需要的練習與成功經驗。 <span style="opacity:.7;font-size:14px;">— Kagan、Johnson &amp; Johnson 合作學習研究</span></p>
+    </div>
+
+    <h3 style="color:#fff;font-size:22px;margin-bottom:6px;" class="reveal">合作學習的五個基石</h3>
+    <p style="color:#bfe6d8;margin-bottom:22px;font-size:16px;" class="reveal">（David &amp; Roger Johnson, 1994）少了這五項，分組就只是「坐在一起」。</p>
+    <div class="pillars">
+      <div class="pillar reveal d1"><div class="pn">🛟</div><h5>正向互賴</h5><p>「同舟共濟」——少了任何一人，任務就完成不了。</p></div>
+      <div class="pillar reveal d2"><div class="pn">🙋</div><h5>個人績效責任</h5><p>「一起學、各自會」，每個人都要為自己的學習負責，沒人能搭便車。</p></div>
+      <div class="pillar reveal d3"><div class="pn">💬</div><h5>面對面互動</h5><p>彼此解釋、互相幫忙、把想法說出來。</p></div>
+      <div class="pillar reveal d1"><div class="pn">🤲</div><h5>社會技巧</h5><p>傾聽、輪流、鼓勵、處理衝突——這些都要教、要練。</p></div>
+      <div class="pillar reveal d2"><div class="pn">🔄</div><h5>團體反思</h5><p>定期回顧：我們合作得如何？下次怎麼更好？</p></div>
+    </div>
+
+    <div class="coop-two">
+      <div class="coop-box reveal d1">
+        <h4><span class="e">🧩</span>異質分組：把弱勢孩子放對位置</h4>
+        <p class="lead">Kagan 建議每組四人，由「1 位高成就＋2 位中成就＋1 位低成就」組成，並把低成就的孩子安排在高、中成就之間，提高同儕示範與互教的機會。</p>
+        <div class="team-vis">
+          <div class="seat high"><div class="av">⭐</div><b>高成就</b><small>示範與帶領</small></div>
+          <div class="seat low"><div class="av">🌱</div><b>低成就</b><small>被夾在中間<br>得到最多支持</small></div>
+          <div class="seat mid"><div class="av">🙂</div><b>中成就</b><small>穩定貢獻</small></div>
+          <div class="seat mid"><div class="av">🙂</div><b>中成就</b><small>穩定貢獻</small></div>
+        </div>
+        <div class="strat"><span class="k">!</span><span><b>定期換組</b>每 3–6 週重組一次，避免標籤化，也讓孩子學會和不同人合作。</span></div>
+      </div>
+
+      <div class="coop-box reveal d2">
+        <h4><span class="e">🎭</span>人人有角色：讓貢獻看得見</h4>
+        <p class="lead">給每個孩子一個清楚的小組角色，依他的強項安排、也輪流挑戰新角色。弱勢孩子先從能成功的角色入手，建立信心。</p>
+        <div class="strat"><span class="k">主</span><span><b>主持人</b>帶討論、分配工作、確認大家都參與。</span></div>
+        <div class="strat"><span class="k">記</span><span><b>記錄員</b>把小組討論與決定記下來。</span></div>
+        <div class="strat"><span class="k">報</span><span><b>報告員</b>代表小組對外發表。</span></div>
+        <div class="strat"><span class="k">材</span><span><b>材料／時間管理員</b>管理用具、看時間、提醒進度。</span></div>
+      </div>
+
+      <div class="coop-box reveal d1">
+        <h4><span class="e">⚡</span>結構，讓「沒人能旁觀」</h4>
+        <p class="lead">用簡單的合作結構取代隨意的「分組討論」，確保每個孩子都被點到、都要開口。</p>
+        <div class="strat"><span class="k">1</span><span><b>計時配對分享（Timed Pair Share）</b>兩兩輪流、各講固定秒數——比起「自由討論」，更能拉平參與、縮小落差。</span></div>
+        <div class="strat"><span class="k">2</span><span><b>編號輪答（Numbered Heads Together）</b>全組先討論到「每個人都會」，再隨機抽號回答——逼出組內互教。</span></div>
+        <div class="strat"><span class="k">3</span><span><b>think–pair–share（想—配對—分享）</b>先自己想，再和夥伴對話，最後對全班說。</span></div>
+      </div>
+
+      <div class="coop-box reveal d2">
+        <h4><span class="e">🪜</span>差異化與鷹架：讓「跟得上」</h4>
+        <p class="lead">同一個專題，給不同孩子不同的支持，讓每個人都搆得到、又有適度挑戰。</p>
+        <div class="strat"><span class="k">A</span><span><b>提供範例與步驟單</b>先給一個完成的範例，把任務拆成清楚的小步驟。</span></div>
+        <div class="strat"><span class="k">B</span><span><b>句型／表達支架</b>給「我發現…因為…」「我同意…我想補充…」等句型，讓不擅表達的孩子也能開口。</span></div>
+        <div class="strat"><span class="k">C</span><span><b>分層任務</b>同一目標、不同難度的任務或角色，讓孩子在能成功的起點出發。</span></div>
+        <div class="strat"><span class="k">D</span><span><b>善用母語與圖像</b>允許用畫的、用說的、用母語先想，再轉成正式成果。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESS -->
+<section id="assess">
+  <div class="wrap">
+    <span class="sec-tag reveal">Assessment</span>
+    <h2 class="sec-title reveal">怎麼評量？看歷程，也看成果</h2>
+    <p class="sec-sub reveal">PBL 的評量不只看最後作品，更重視孩子一路上的參與、合作與成長。兩者並重，弱勢孩子的努力才不會被埋沒。</p>
+    <div class="assess-grid">
+      <div class="ass-card reveal d1">
+        <h4>🛤️ 過程評量 <span class="badge" style="background:var(--mist-2);color:var(--green-deep)">看歷程</span></h4>
+        <ul>
+          <li>老師平時觀察與記錄（參與度、合作態度）</li>
+          <li>學生自評：我學到什麼、我貢獻了什麼</li>
+          <li>同儕互評：給組員具體、善意的回饋</li>
+          <li>學習歷程檔案、探究筆記、進度檢核</li>
+        </ul>
+      </div>
+      <div class="ass-card reveal d2">
+        <h4>🏆 成果評量 <span class="badge" style="background:#fde8d6;color:#b5650f">看作品</span></h4>
+        <ul>
+          <li>最終作品／模型／提案的品質</li>
+          <li>口頭發表與公開展演表現</li>
+          <li>對驅動問題的回答是否完整、有依據</li>
+          <li>個人對核心知識與能力的掌握</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rubric-note reveal">💡 <b>給老師的小提醒：</b>把評量規準（rubric）<b>在專題一開始就發給孩子</b>，讓他們清楚「做到什麼程度叫做好」。同時設計<b>個人</b>與<b>小組</b>兩種分數，落實「一起學、各自會」，避免少數人扛全部、其他人搭便車。完整的 rubric 與自評／互評表，都在工具箱裡。</div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section id="examples" class="mist">
+  <div class="wrap">
+    <span class="sec-tag reveal">Real Examples</span>
+    <h2 class="sec-title reveal">三個可以直接改編的專題範例</h2>
+    <p class="sec-sub reveal">每個範例都附上驅動問題、啟動事件、孩子要做的事，以及公開成果——老師可依廣興的在地情境改寫。</p>
+    <div class="ex-grid">
+      <div class="ex g1 reveal d1">
+        <div class="top"><div class="grade">中年級 · 生活／自然</div><div class="dq">「我們能不能讓校園變得更友善？」</div></div>
+        <div class="body">
+          <div class="row"><b>Entry Event 啟動</b><p>帶孩子實地走訪校園，拍下「不方便」或「不安全」的角落。</p></div>
+          <div class="row"><b>Inquiry 孩子要做的事</b><p>分組調查問題、訪問同學與老師、查資料想解方、畫出改善設計。</p></div>
+          <div class="prod">🎤 公開成果：向校長與總務處提案，舉辦「校園改造提案會」。</div>
+        </div>
+      </div>
+      <div class="ex g2 reveal d2">
+        <div class="top"><div class="grade">中高年級 · 社會／語文</div><div class="dq">「如何讓更多人認識我們的社區？」</div></div>
+        <div class="body">
+          <div class="row"><b>Entry Event 啟動</b><p>邀請一位社區耆老或店家來分享在地故事。</p></div>
+          <div class="row"><b>Inquiry 孩子要做的事</b><p>分組採訪、蒐集老照片與故事，製作社區地圖、小書或導覽影片。</p></div>
+          <div class="prod">🗺️ 公開成果：辦一場「社區故事展」，邀家長與社區一起來看。</div>
+        </div>
+      </div>
+      <div class="ex g3 reveal d3">
+        <div class="top"><div class="grade">高年級 · 跨領域</div><div class="dq">「我們的班級可以為地球做什麼？」</div></div>
+        <div class="body">
+          <div class="row"><b>Entry Event 啟動</b><p>記錄班上一週製造的垃圾量，一起被「數字」嚇一跳。</p></div>
+          <div class="row"><b>Inquiry 孩子要做的事</b><p>調查垃圾來源、研究減量方法、設計並推動一個班級減塑行動。</p></div>
+          <div class="prod">📣 公開成果：向全校發表行動成果，製作宣導海報與短片。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit">
+  <div class="wrap">
+    <span class="sec-tag reveal">Toolkit</span>
+    <h2 class="sec-title reveal">老師的工具箱：拿了就能用</h2>
+    <p class="sec-sub reveal">把上面的方法變成可以直接印出來、帶進教室的表單。點進工具箱頁面即可線上瀏覽與列印。</p>
+    <div class="tk">
+      <div class="tk-list">
+        <div class="tk-item reveal d1"><span class="e">📝</span><div><b>專題規劃單</b><p>用七要素一步步設計你的專題，從驅動問題到公開成果。</p></div></div>
+        <div class="tk-item reveal d2"><span class="e">🎭</span><div><b>小組角色卡 ＋ 合作合約</b><p>印出來剪開即可發給孩子，明確每個人的角色與責任。</p></div></div>
+        <div class="tk-item reveal d3"><span class="e">📊</span><div><b>專題評量規準（Rubric）</b><p>四向度評量表，含「做得很好／可以更好」的具體描述。</p></div></div>
+        <div class="tk-item reveal d4"><span class="e">🪞</span><div><b>自評 ＋ 同儕互評表</b><p>孩子用得懂的問句，落實「一起學、各自會」。</p></div></div>
+      </div>
+      <div class="tk-cta reveal d2">
+        <div class="e">🧰</div>
+        <h3>打開老師工具箱</h3>
+        <p>四份可直接列印的表單，已為廣興的老師準備好。</p>
+        <a href="toolkit.html" class="btn btn-primary">前往工具箱頁面 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFS -->
+<section id="refs" class="mist">
+  <div class="wrap">
+    <span class="sec-tag reveal">References</span>
+    <h2 class="sec-title reveal">參考文獻與延伸資源</h2>
+    <p class="sec-sub reveal">本資源彙整自全球公認最具權威的 PBL 與合作學習機構。想深入了解的老師，歡迎點進原始出處。</p>
+    <div class="ref-grid">
+      <a class="ref reveal d1" href="https://www.pblworks.org/what-is-pbl/gold-standard-project-design" target="_blank" rel="noopener"><span class="src">🏅</span><span><b>PBLWorks — 黃金標準 PBL：七大設計要素</b><span>Buck Institute for Education，全球最具影響力的 PBL 框架。</span><span class="go">前往 →</span></span></a>
+      <a class="ref reveal d2" href="https://www.pblworks.org/what-is-pbl" target="_blank" rel="noopener"><span class="src">📘</span><span><b>PBLWorks — 什麼是專題式學習？</b><span>PBL 的定義、原理與教師實踐入門。</span><span class="go">前往 →</span></span></a>
+      <a class="ref reveal d1" href="https://www.edutopia.org/project-based-learning" target="_blank" rel="noopener"><span class="src">💡</span><span><b>Edutopia — Project-Based Learning</b><span>大量真實教室案例、影片與實作策略。</span><span class="go">前往 →</span></span></a>
+      <a class="ref reveal d2" href="https://www.edutopia.org/article/ensuring-pbl-accessible-all/" target="_blank" rel="noopener"><span class="src">♿</span><span><b>Edutopia — 讓 PBL 適合每一個孩子</b><span>支持學習弱勢與多元需求學生的差異化策略。</span><span class="go">前往 →</span></span></a>
+      <a class="ref reveal d1" href="https://www.kaganonline.com/free_articles/dr_spencer_kagan/396/10-Reasons-to-Use-Heterogeneous-Teams" target="_blank" rel="noopener"><span class="src">🧩</span><span><b>Kagan — 為什麼用異質分組（含低成就配置）</b><span>合作學習結構與異質分組的研究與做法。</span><span class="go">前往 →</span></span></a>
+      <a class="ref reveal d2" href="https://serc.carleton.edu/introgeo/cooperative/whatis.html" target="_blank" rel="noopener"><span class="src">🤝</span><span><b>Johnson &amp; Johnson — 合作學習的五要素</b><span>正向互賴、個人責任等五大基石的權威說明。</span><span class="go">前往 →</span></span></a>
+      <a class="ref reveal d1" href="https://newtechnetwork.org/resources/project-based-learning-activities-for-elementary-schools/" target="_blank" rel="noopener"><span class="src">🏫</span><span><b>New Tech Network — 國小 PBL 範例</b><span>適合國小階段的專題主題與設計範例。</span><span class="go">前往 →</span></span></a>
+      <a class="ref reveal d2" href="https://flipedu.parenting.com.tw/article/007740" target="_blank" rel="noopener"><span class="src">🇹🇼</span><span><b>翻轉教育 — 專題式學習 PBL 是什麼？</b><span>中文脈絡的課程設計、教學與評量整理。</span><span class="go">前往 →</span></span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="brand" style="margin-bottom:14px"><span class="mark">廣</span>廣興國小 PBL 教師資源網</div>
+        <p>陪孩子把想做的東西做出來。本站為廣興國小 115 學年度教師專業成長而整理，內容彙整自全球頂尖 PBL 與合作學習研究，歡迎全校老師參考、分享、改編使用。</p>
+      </div>
+      <div class="credit">
+        <b>製作緣起</b><br>
+        因應 115 學年度推動專題式學習（PBL）<br>
+        結合分組合作學習，把每一個孩子帶上來<br><br>
+        <b>內容來源</b>：PBLWorks · Edutopia · Kagan · Johnson &amp; Johnson · New Tech Network · 翻轉教育
+      </div>
+    </div>
+    <div style="font-size:13.5px;color:#82a39a;">© 2026 廣興國小教師專業成長資源 · 本資源採教育公益用途，歡迎自由運用於教學現場。</div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>10);},{passive:true});
+  // burger
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
